@@ -1,37 +1,33 @@
 # @red-cup-engineering/research-release-metadata-service
 
 <!-- 561-group-standards:badges:start -->
-[![Red Cup Engineering](https://img.shields.io/badge/561%20Group-Red%20Cup%20Engineering-c0392b)](https://github.com/red-cup-engineering)
-[![License: MIT](https://img.shields.io/badge/license-MIT-c0392b)](LICENSE)
-[![Indigenous data: CARE](https://img.shields.io/badge/Indigenous%20data-CARE-4b6f44)](https://github.com/red-cup-engineering/.github/blob/main/GOVERNANCE.md)
-[![Tips welcome](https://img.shields.io/badge/tips-welcome-d4a017)](https://github.com/561-group/.github/blob/main/TIPS.md)
+[![Red Cup Engineering](https://img.shields.io/badge/561%20Group-Red%20Cup%20Engineering-c0392b)](https://github.com/red-cup-engineering) [![License: MIT](https://img.shields.io/badge/license-MIT-c0392b)](LICENSE) [![Indigenous data: CARE](https://img.shields.io/badge/Indigenous%20data-CARE-4b6f44)](https://github.com/red-cup-engineering/.github/blob/main/GOVERNANCE.md) [![Tips welcome](https://img.shields.io/badge/tips-welcome-d4a017)](https://github.com/561-group/.github/blob/main/TIPS.md)
 <!-- 561-group-standards:badges:end -->
 
-One `paper.yaml` is the single source of truth for a research release. This
-service projects it, deterministically and byte-for-byte reproducibly, into
+One `paper.yaml` is the single source of truth for a research release.
+This service projects it, deterministically and byte-for-byte reproducibly, into
 
 - `CITATION.cff` (Citation File Format 1.2.0, valid against the official schema; each `related-identifiers` entry is also an `identifiers` entry: scheme `swh`, `doi` and `url` keep their CFF type, every other scheme is `other`, the relation is the description, in the paper's order),
 - `.zenodo.json` (Zenodo legacy deposit metadata),
 - `codemeta.json` (codemeta 3.0 JSON-LD), and
 - a schema.org `ScholarlyArticle` JSON-LD document,
 
-and checks existing copies of those files for drift against it. Nothing here
-reads a clock, a filesystem or a network; the release date is whatever
-`paper.yaml` says, and absent until it says one.
+and checks existing copies of those files for drift against it.
+Nothing here reads a clock, a filesystem or a network;
+the release date is whatever `paper.yaml` says, and absent until it says one.
 
-Intended seat in the Group tree: `computer-documents-engineering-services-section/services/research-release-metadata-service`
-(beside `research-paper-authoring-service` and `research-document-metadata-admission-service`).
+Intended seat in the Group tree:
+`computer-documents-engineering-services-section/services/research-release-metadata-service` (beside `research-paper-authoring-service` and `research-document-metadata-admission-service`).
 
 ## The AI-collaborator model
 
-An AI system may be credited. It cannot hold accountability. `paper.yaml`
-therefore refuses (`RangeError`) a record unless at least one author is a
-human (`ai: false`) whose `role` names accountability (for example
-`accountable-human-author`); refuses an AI entry whose role claims
-accountability, that carries an ORCID or a personal name, or that lacks a
-`disclosure`; and refuses any AI credit without the paper-level
-`ai-disclosure.statement`. The projections then place the credit where each
-format can say it honestly:
+An AI system may be credited.
+It cannot hold accountability.
+`paper.yaml` therefore refuses (`RangeError`) a record unless at least one author is a human (`ai: false`) whose `role` names accountability (for example `accountable-human-author`);
+refuses an AI entry whose role claims accountability, that carries an ORCID or a personal name,
+or that lacks a `disclosure`;
+and refuses any AI credit without the paper-level `ai-disclosure.statement`.
+The projections then place the credit where each format can say it honestly:
 
 | File | Human accountable author | AI system |
 | --- | --- | --- |
@@ -41,8 +37,7 @@ format can say it honestly:
 | ScholarlyArticle | `author` | `contributor` as above; `creditText` carries the disclosure |
 
 `checkReleaseMetadataConsistency` additionally reports any existing file in
-which an AI system leads the CFF authors or appears as a Zenodo creator or
-JSON-LD author.
+which an AI system leads the CFF authors or appears as a Zenodo creator or JSON-LD author.
 
 ## paper.yaml
 
@@ -60,15 +55,14 @@ Fields: `id`, `title`, `subtitle`, `version`, `date-released`, `year`,
 `ai-disclosure`. See `test/fixtures/white-repopulation.paper.yaml` for a full
 example.
 
-`admitPaper(paper)` (also the package root export) applies the schema, the
-accountability law above, and
-[`research-document-metadata-admission-service`](https://github.com/red-cup-engineering/research-document-metadata-admission-service)'s
-`admitResearchDocumentMetadata` on the derived `{id, title, status, authors,
-keywords, doi, license}` projection. Reused: that service's identifier rule
+`admitPaper(paper)` (also the package root export) applies the schema, the accountability law above, and [`research-document-metadata-admission-service`](https://github.com/red-cup-engineering/research-document-metadata-admission-service)'s `admitResearchDocumentMetadata` on the derived `{id, title, status, authors,
+keywords, doi, license}` projection.
+Reused:
+that service's identifier rule
 and status vocabulary (paper statuses map `draft->draft`,
 `release-candidate->working`, `released->canonical`, `withdrawn->deprecated`).
-Not reused: its relation, definition and citation fields, which `paper.yaml`
-does not carry.
+Not reused:
+its relation, definition and citation fields, which `paper.yaml` does not carry.
 
 ## Operations
 
